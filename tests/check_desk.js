@@ -1,0 +1,63 @@
+// Synthetic offline and live-mode UI smoke test. No browser, real folders or network.
+const fs = require("node:fs");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+const page = fs.readFileSync(__dirname + "/../assetspace/desk.html", "utf8");
+function element() {
+  return {
+    value:"", children:[], dataset:{}, style:{},
+    append(...xs){this.children.push(...xs)}, add(x){this.append(x)},
+    replaceChildren(...xs){this.children=xs}, setAttribute(k,v){this[k]=v},
+    querySelector(){return undefined}, reset(){}
+  };
+}
+function Option(label, value) {return {label,value}}
+const sample = {snapshot:"desk-1",items:[
+  {kind:"project",id:"p",title:"Example",folder:"~/demo",last_signal:"2020-01-02",
+   ref:"p@1",links:[],manifests:["package.json"],locks:[],local_env:[],git:true},
+  {kind:"skill",id:"s",title:"Skill",folder:"~/skills/a",ref:"s@1",sha256:"abc",
+   links:[],copies:1,entries:[{client:"first"},{client:"second",alias:true}]}
+]};
+async function exercise(live) {
+  const dom = Object.fromEntries([...page.matchAll(/ id="([^"]+)"/g)].map(m=>[m[1],element()]));
+  dom.payload.textContent=JSON.stringify(live?null:sample);
+  let saved=false;
+  const context={
+    document:{getElementById:id=>dom[id],createElement:element},
+    Option,window:{addEventListener(){}},location:{hash:"#local"},sessionStorage:{setItem(){}},
+    history:{replaceState(){}},innerWidth:1200,confirm:()=>true,
+    fetch:async (url,params)=>{
+      assert.equal(params.headers.Authorization,"Bearer local");
+      if(url==="/overview")return {ok:true,json:()=>sample};
+      assert.equal(url,"/note");
+      const data=JSON.parse(params.body);
+      assert.equal(data.snapshot,"desk-1");assert.equal(data.project,"p");
+      assert.deepEqual(data.skills,["s"]);
+      saved=true;
+      return {ok:true,json:()=>({snapshot:"desk-2",items:[...sample.items,{
+        kind:"memory",ref:"m@1",id:"m",links:[{role:"project",ref:"p@1"},{role:"skill",ref:"s@1"}],
+        review:[],claim:data.claim,next:data.next,recorded:"2026-01-01T00:00:00Z"
+      }]})};
+    }
+  };
+  vm.runInNewContext(page.split("<script>")[1].split("</script>")[0],context);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(dom.list.children[0].dataset.key,"p");
+  assert.equal(dom.new.hidden,!live);
+  dom.metrics.children[2].onclick();
+  assert.equal(dom.list.children[0].dataset.key,"s");
+  dom.search.value="no match";dom.search.oninput();
+  assert.equal(dom.count.textContent,"0 项");
+  dom.reset.onclick();
+  dom.nav.children[0].onclick();
+  if(live){
+    dom.claim.value="Done";dom.next.value="Run again";dom.skill.value="s";dom.new.oninput();
+    await dom.new.onsubmit({preventDefault(){}});
+    assert(saved);
+    assert.equal(dom.stamp.textContent,"desk-2");
+    dom.nav.children[2].onclick();
+    assert.equal(dom.list.children[0].dataset.key,"m");
+  }
+}
+(async()=>{await exercise(false);await exercise(true);console.log("Desk entry, filter and save controls OK")})()
+ .catch(error=>{console.error(error);process.exitCode=1});

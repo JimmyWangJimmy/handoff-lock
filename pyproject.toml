@@ -16,6 +16,7 @@ agent = ["mcp>=2.3,<3"]
 
 [project.scripts]
 assetspace = "assetspace.__main__:main"
+assetspace-desk = "assetspace.desk:main"
 handoff-lock = "handoff:main"
 
 [project.urls]
@@ -26,4 +27,4 @@ py-modules = ["handoff"]
 packages = ["assetspace"]
 
 [tool.setuptools.package-data]
-assetspace = ["viewer.html"]
+assetspace = ["viewer.html", "desk.html"]

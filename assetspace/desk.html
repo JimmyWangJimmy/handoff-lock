@@ -1,0 +1,219 @@
+<!doctype html><!-- assetspace-desk -->
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>工作台 · 项目与记忆</title>
+<style>
+:root{--ink:#182e37;--base:#f4f5f1;--line:#dce3dd;--dim:#58696b;--accent:#076654;--mint:#ddf1e5}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--base);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif}
+main{max-width:1550px;padding:0 4%;margin:auto}
+header,.row,nav,.tools,.tags,.foot{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row,.foot{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid var(--line)}
+header b{font:700 13px ui-monospace,monospace;letter-spacing:2px}
+header i{display:inline-block;background:var(--accent);width:12px;height:12px;box-shadow:5px 5px #8cd4b9;margin-right:16px;border-radius:2px}
+h1{font-size:clamp(30px,3.5vw,46px);letter-spacing:-2px;margin:26px 0 4px}h2,h3,p{margin:0;overflow-wrap:anywhere}
+h2{font-size:21px;letter-spacing:-.5px}h3{font-size:14px;margin:20px 0 6px}
+small,p,.foot{font-size:13px;color:var(--dim)}button,input,select,textarea{color:inherit;font:inherit;border:1px solid var(--line);border-radius:8px;background:white;min-width:0;padding:9px 12px;max-width:100%}
+button{cursor:pointer}button:hover{border-color:#478274}button[aria-pressed=true],#save{background:#113f3b;border-color:#113f3b;color:#fff}button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #8db9ef}
+nav{margin:22px 0 0;gap:6px}nav button{padding:10px 17px;font-weight:500}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 17px}
+.metrics button{padding:17px 20px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:13px}
+.metrics b{font-size:28px;letter-spacing:-1px;font-weight:550}
+.metrics button:first-child{background:#103937;color:white}
+.panel,aside{min-width:0;border-radius:14px;border:1px solid var(--line);background:white;overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(335px,1fr);align-items:start;gap:17px;margin-bottom:18px}
+.tools{padding:17px;border-bottom:1px solid var(--line)}
+#search{flex:1;min-width:130px}#facet{max-width:190px}
+#list{max-height:63vh;overflow:auto}
+.entry{width:100%;border:0;border-radius:0;background:white;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border-bottom:1px solid #e9ede9;padding:13px 18px}
+.entry:hover{background:#f6faf7}.entry[aria-current=true]{background:#e8f5ef;box-shadow:inset 3px 0 var(--accent)}
+.entry small,.entry strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}strong{font-weight:550}
+.icon{background:#edf1ed;padding:8px 0;border-radius:8px;text-align:center;font:600 12px ui-monospace,monospace;color:#215446}
+.pill{font-size:12px;display:inline-block;border-radius:6px;padding:3px 8px;background:#eef2ee;color:#445c59;overflow-wrap:anywhere}.warm{background:#fff0d6;color:#824d0b}.ok{background:var(--mint);color:#095541}
+.foot{padding:12px 18px;border-top:1px solid var(--line)}aside{padding:21px 23px;overflow-wrap:anywhere}
+#detail p,#detail small{white-space:pre-wrap;display:block;margin:6px 0}
+#detail .tags{gap:6px;margin-top:12px}.code{padding:10px 12px;background:#f4f6f4;border-radius:8px;font:12px/1.6 ui-monospace,monospace;user-select:all;white-space:pre-wrap}
+.note{background:#f2f7f3;padding:13px;margin-top:10px;border-radius:10px}
+.jump{padding:4px 9px;font-size:13px;color:var(--accent);margin:3px 5px 3px 0;text-align:left}
+label{display:block;margin:9px 0 4px;color:var(--dim);font-size:13px}textarea{resize:vertical}form input,form textarea,form select{width:100%}#save{width:100%;margin-top:10px}
+#msg{color:#8c4000;white-space:pre-line;margin-top:8px}footer{padding:4px 0 24px;color:var(--dim);font-size:12px}#empty{padding:32px}
+[hidden]{display:none!important}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;gap:9px}#list{max-height:43vh}}
+@media(max-width:560px){main{padding:0 12px}.metrics button{padding:10px;flex-wrap:wrap}.metrics b{font-size:22px}.entry{padding:11px 12px;gap:8px}.tools{padding:11px}#facet{max-width:145px}nav button{padding:8px 10px}.entry .pill{max-width:88px}aside{padding:16px}#search{min-width:80%}}
+</style>
+<main>
+<header><b><i></i>ASSET WORKSPACE</b><small id="mode">本机 · 载入中</small></header>
+<div class="row"><div><h1>从上次停下的地方继续</h1><p id="sub">项目、技能与有据可查的工作记录</p></div><nav id="nav" aria-label="资产类别"></nav></div>
+<section id="metrics" class="metrics"></section>
+<section class="grid"><div class="panel">
+<div class="tools"><input type="search" id="search" aria-label="搜索" placeholder="搜索名称、路径、技能或记录"><select id="facet" aria-label="筛选分类"></select><button id="reset">重置</button></div>
+<div id="list"></div><div class="foot"><span id="count"></span><span id="stamp"></span></div>
+</div>
+<aside><div id="detail"></div>
+<form id="new" hidden>
+<h3>留给下一次工作</h3>
+<label for="claim">这次做到哪里了？</label><textarea required rows="3" id="claim" maxlength="2000"></textarea>
+<label for="next">下一步</label><input id="next" maxlength="800">
+<label for="state">状态 · 自定义</label><input id="state" placeholder="例如，等数据、推进中、已归档" maxlength="48">
+<label for="skill">关联技能 · 可选</label><select id="skill"></select>
+<button id="save" type="submit">保存到本机</button>
+</form><p id="msg" role="status"></p>
+</aside></section>
+<footer>修改信号来自目录顶层文件、Git 日志时间及已有索引，不能证明上次使用时间。对照仅覆盖登记属性及技能入口文件。共享或内容相同均不会触发合并、删除或执行。</footer>
+</main>
+<script id="payload" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls="")=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e};
+const pill=(label,cls="")=>el("span",label,"pill "+cls);
+const button=(label,fn,cls="")=>{const b=el("button",label,cls);b.type="button";b.onclick=fn;return b};
+const kinds={project:"项目",skill:"技能",memory:"记忆"};
+const raw=JSON.parse($("payload").textContent),online=raw===null;
+let ticket="",items=[],lookup,notes,snap,tab="project",current="",filter="",draft="";
+const idOf=ref=>ref.split("@")[0],links=(x,role)=>x.links.filter(l=>l.role===role).map(l=>idOf(l.ref));
+const recent=x=>notes.get(x.id)?.[0];
+const label=x=>x.title||x.claim||x.id;
+const referenced=x=>x.links.map(l=>lookup.get(idOf(l.ref))?.title||l.ref);
+const install=x=>x.entries.map(e=>e.client+(e.alias?" ↗":"")).join(" · ");
+const cold=x=>x.last_signal&&Date.now()-Date.parse(x.last_signal+"T00:00:00Z")>=90*86400000;
+function changeAllowed(){
+ if(!draft)return true;
+ if(!confirm("当前记录尚未保存，放弃这次编辑？"))return false;
+ draft="";$("new").reset();return true
+}
+async function api(path,body={}){
+ const r=await fetch(path,{method:"POST",credentials:"omit",cache:"no-store",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+ticket},body:JSON.stringify(body)});
+ if(!r.ok)throw Error(r.status===409?"目录已有更新。请先复制草稿，再刷新页面核对版本。":"本机服务未接受此次请求，请检查工作台是否仍在运行。");
+ return r.json()
+}
+function activate(data){
+ items=data.items;snap=data.snapshot;
+ lookup=new Map(items.map(x=>[x.id,x]));notes=new Map();
+ items.filter(x=>x.kind==="memory").sort((a,b)=>b.recorded.localeCompare(a.recorded)).forEach(n=>{
+  for(const l of n.links){const id=idOf(l.ref);if(!notes.has(id))notes.set(id,[]);notes.get(id).push(n)}
+ });
+ $("mode").textContent=online?"本机 · 可记录":"本机快照 · 只读";
+ $("stamp").textContent=snap;
+ const projects=items.filter(x=>x.kind==="project"),skills=items.filter(x=>x.kind==="skill"),mem=items.filter(x=>x.kind==="memory");
+ $("sub").textContent=projects.length+" 个项目候选，"+skills.length+" 个技能目录，"+mem.length+" 条工作记录。";
+ $("nav").replaceChildren();
+ for(const [key,txt] of Object.entries(kinds)){const b=button(txt,()=>switchTab(key));b.dataset.tab=key;$("nav").append(b)}
+ $("metrics").replaceChildren();
+ const metrics=[["有下一步",projects.filter(x=>recent(x)?.next).length,"project","next"],
+ ["90 天未见更新",projects.filter(cold).length,"project","cold"],
+ ["多入口技能",skills.filter(x=>x.entries.length>1).length,"skill","shared"],
+ ["记录待复核",mem.filter(x=>x.review.length).length,"memory","review"]];
+ for(const [title,n,kind,f] of metrics){const b=button("",()=>switchTab(kind,f));b.append(el("span",title),el("b",n));$("metrics").append(b)}
+ $("skill").replaceChildren(new Option("不关联技能",""));
+ for(const x of skills.sort((a,b)=>a.title.localeCompare(b.title)))$("skill").add(new Option(x.title+" · "+install(x),x.id));
+}
+function switchTab(kind,f="",wanted=""){
+ if(!changeAllowed())return;
+ tab=kind;filter=f;current=wanted;$("search").value="";$("list").scrollTop=0;
+ for(const b of $("nav").children)b.setAttribute("aria-pressed",String(b.dataset.tab===tab));
+ const opts={project:[["","所有项目"],["next","有下一步"],["cold","90 天未见更新"],["unknown","日期未知"],["git","Git 标记"],["manual","无工程清单"]],
+ skill:[["","所有技能"],["shared","多个入口"],["divergent","同名不同内容"],["copy","入口文件相同"]],
+ memory:[["","所有记录"],["review","待复核"]]}[tab];
+ const facets=items.filter(x=>x.kind===tab).flatMap(x=>tab==="skill"?x.entries.map(e=>e.client):tab==="project"?[x.group]:[x.state]);
+ for(const k of [...new Set(facets)].filter(Boolean).sort())opts.push(["facet:"+k,k]);
+ $("facet").replaceChildren(...opts.map(([v,t])=>new Option(t,v)));$("facet").value=f;
+ draw();if(wanted)$("list").querySelector('[aria-current="true"]')?.scrollIntoView({block:"nearest"})
+}
+function matches(x){
+ if(!filter)return true;
+ if(filter.startsWith("facet:")){const key=filter.slice(6);return x.kind==="project"?x.group===key:x.kind==="skill"?x.entries.some(e=>e.client===key):x.state===key}
+ switch(filter){
+ case "cold":return cold(x);case "next":return recent(x)?.next;case "unknown":return !x.last_signal;
+ case "git":return x.git;case "manual":return !x.manifests.length;
+ case "shared":return x.entries.length>1;case "divergent":return x.divergent;
+ case "copy":return x.copies>1;case "review":return x.review.length>0;
+ }
+}
+function draw(){
+ const q=$("search").value.trim().toLowerCase();
+ const rows=items.filter(x=>x.kind===tab&&matches(x)&&
+  [JSON.stringify(x),...referenced(x),...(notes.get(x.id)||[]).map(n=>n.claim+" "+n.next)].join(" ").toLowerCase().includes(q));
+ const rank=x=>tab==="project"?(recent(x)?.recorded||x.last_signal):x.recorded||"";
+ rows.sort((a,b)=>rank(b).localeCompare(rank(a))||label(a).localeCompare(label(b)));
+ if(!rows.some(x=>x.id===current))current=rows[0]?.id||"";
+ $("list").replaceChildren();$("count").textContent=rows.length+" 项";
+ for(const x of rows){
+  const b=button("",()=>{if(x.id!==current&&!changeAllowed())return;current=x.id;mark();show();if(innerWidth<960)$("detail").scrollIntoView({block:"start"})},"entry");b.dataset.key=x.id;
+  const center=el("div",""),short=tab==="project"?recent(x)?.next||x.folder:tab==="skill"?install(x):referenced(x).join(" · ");
+  center.append(el("strong",label(x)),el("small",short));b.title=label(x);
+  let state=tab==="project"?recent(x)?.state||x.last_signal||"日期未知":tab==="skill"?x.divergent?"同名差异":x.copies>1?"说明相同":x.entries.length>1?"共享入口":"单入口":x.review.length?"需复核":x.recorded.slice(0,10);
+  b.append(el("div",tab==="project"?x.git?"Git":"P":tab==="skill"?"S":"M","icon"),center,pill(state,x.review?.length||x.divergent?"warm":recent(x)?.next?"ok":""));
+  $("list").append(b)
+ }
+ if(!rows.length){const empty=el("p","没有匹配项。可重置筛选或切换类别。");empty.id="empty";$("list").append(empty)}
+ mark();show()
+}
+function mark(){for(const b of $("list").children)b.setAttribute("aria-current",String(b.dataset.key===current))}
+function jump(id){
+ const x=lookup.get(id);
+ return x?button(label(x),()=>switchTab(x.kind,"",id),"jump"):el("small","已离开当前目录 · "+id)
+}
+function note(n){
+ const card=el("div","","note");
+ card.append(el("small",new Date(n.recorded).toLocaleString("zh-CN")+"  "+n.state),el("strong",n.claim));
+ if(n.next)card.append(el("p","下一步　"+n.next));
+ if(n.review.length)card.append(pill("登记版本有变化，需复核","warm"));
+ for(const l of n.links){const id=idOf(l.ref);if(id!==current)card.append(l.role==="evidence"?el("small","证据　"+l.ref):jump(id))}
+ return card
+}
+function show(){
+ const d=$("detail"),x=lookup.get(current);d.replaceChildren();$("msg").textContent="";
+ $("new").hidden=!online||tab!=="project"||!x;
+ if(!x){d.append(el("p","选择一项查看详情。"));return}
+ d.append(pill(kinds[tab],"ok"),el("h2",tab==="memory"?"工作记录":label(x)),el("small",x.ref));
+ if(tab==="memory"){d.append(note(x));return}
+ d.append(el("div",x.folder,"code"));
+ if(tab==="project"){
+  const tags=el("div","","tags");
+  for(const t of [x.group,x.linked_git?"Git 指针":x.git?"Git":"",...x.manifests,...x.locks,...x.local_env].filter(Boolean))tags.append(pill(t));
+  d.append(tags,el("small","最近修改信号　"+(x.last_signal||"未知")));
+  const nested=links(x,"contains");if(nested.length)d.append(el("h3","下级项目"),...nested.map(jump));
+  for(const a of items.filter(a=>a.kind==="project"&&links(a,"contains").includes(x.id)))d.append(el("h3","所在项目"),jump(a.id))
+ }else{
+  d.append(el("h3","工具入口"));
+  for(const e of x.entries)d.append(el("p",e.client+" · "+e.label+(e.alias?"　共享链接":"")));
+  d.append(el("h3","SKILL.md 指纹"),el("div",x.sha256,"code"));
+  for(const a of items.filter(a=>a.kind==="skill"&&a.id!==x.id&&(a.sha256===x.sha256||a.title.toLowerCase()===x.title.toLowerCase()))){
+    d.append(el("p",a.sha256===x.sha256?"说明相同，其他文件未比对":"同名但说明不同"),jump(a.id))
+  }
+ }
+ d.append(el("h3","关联记录"));
+ for(const n of notes.get(x.id)||[])d.append(note(n));
+ if(!notes.has(x.id))d.append(el("p","尚无工作记录。"));
+ if(!online)d.append(el("small","此页是只读快照。启动本机工作台后可以添加记录。"))
+}
+$("search").oninput=()=>{if(changeAllowed())draw()};
+$("facet").onchange=()=>{if(changeAllowed()){filter=$("facet").value;draw()}else $("facet").value=filter};
+$("reset").onclick=()=>switchTab(tab);
+$("new").oninput=()=>{draft=current};
+$("new").onsubmit=async e=>{
+ e.preventDefault();if(!current||!online||tab!=="project"||$("save").disabled)return;
+ const project=current,body={snapshot:snap,project,claim:$("claim").value.trim(),next:$("next").value.trim(),state:$("state").value.trim(),skills:$("skill").value?[$("skill").value]:[]};
+ if(!body.claim)return;
+ $("save").disabled=true;
+ for(const part of [$("nav"),$("list"),$("detail"),$("new"),$("metrics"),$("search"),$("facet"),$("reset")])part.inert=true;
+ try{const data=await api("/note",body);draft="";$("new").reset();activate(data);switchTab("project","",project);$("msg").textContent="已写入本机工作区。"}
+ catch(err){$("msg").textContent=err.message}
+ finally{
+  $("save").disabled=false;
+  for(const part of [$("nav"),$("list"),$("detail"),$("new"),$("metrics"),$("search"),$("facet"),$("reset")])part.inert=false;
+ }
+};
+window.addEventListener("beforeunload",e=>{if(draft){e.preventDefault();e.returnValue=""}});
+async function start(){
+ if(online){
+  ticket=location.hash.slice(1)||sessionStorage.getItem("desk");
+  if(ticket)sessionStorage.setItem("desk",ticket);
+  history.replaceState(null,"","/");
+ }
+ activate(raw||await api("/overview"));switchTab(tab)
+}
+start().catch(()=>{$("mode").textContent="连接不可用";$("msg").textContent="请在 Mac 上重新启动工作台，或打开只读快照。"});
+</script></html>
