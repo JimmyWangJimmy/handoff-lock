@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>项目与资产 · 快照对照</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5f3;color:#162e31;margin:0;font:14px/1.6 system-ui,sans-serif;--teal:#006957;--dim:#51676b;--border:#dae1de}
+header,main,footer{max-width:1450px;margin:auto;padding:0 4vw}header,.row,.legend,.choice,.links button,.cap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.cap{justify-content:space-between}header{padding-top:26px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+small,.mono,code,button b,.status,header{font:12px/1.5 ui-monospace,monospace}
+small,footer,.sub,.legend{color:var(--dim)}header b{letter-spacing:1.8px}header i{display:inline-block;border:3px solid var(--teal);border-radius:50%;width:15px;height:15px;box-shadow:7px 0 #74c5a4;margin-right:14px;vertical-align:middle}
+h1,h2,h3,p{margin:0}h1{letter-spacing:-1px;font-size:clamp(26px,3vw,40px);margin:25px 0 3px}h2{font-size:20px;overflow-wrap:anywhere}h3{font-size:13px;margin:20px 0 8px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}button:focus-visible{outline:3px solid #2685ce;outline-offset:3px}
+.choice{padding:4px;background:#e4e9e6;border-radius:9px;gap:3px;margin-top:24px;max-width:100%}.choice button{font-size:13px;padding:8px 16px;border-radius:6px;overflow-wrap:anywhere}.choice button[aria-pressed=true]{background:#153c39;color:white}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin:23px 0 14px}
+.card,aside,details{background:white;border-radius:13px;border:1px solid var(--border);min-width:0}
+.cap,aside{padding:18px 20px}.cap{border-bottom:1px solid var(--border)}
+.legend{font-size:12px}.legend i{display:inline-block;margin-right:5px;width:8px;height:8px;border-radius:50%}
+#scroll{overflow:auto;max-height:72vh;background:radial-gradient(#dae3e0 .85px, transparent .9px) 0 0 / 18px 18px;border-radius:0 0 13px 13px}
+#map{position:relative;min-height:400px;margin:auto}#lines{position:absolute;inset:0;pointer-events:none}
+.node{position:absolute;width:150px;height:74px;text-align:left;background:white;border:1px solid #b3c6c0;border-radius:9px;padding:10px 12px;box-shadow:0 3px 7px #10271c08}
+.node b,.node small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.node b{font-size:14px;font-weight:650;margin-top:4px}
+.new{background:#e7f7ee;border-color:#78bda2}.review{background:#fff5de;border-color:#dab577}.removed{background:#ffece8;border-color:#c97c74}
+.node:hover,.node[aria-pressed=true]{outline:2px solid var(--teal);outline-offset:2px}
+.status{color:var(--teal);font-size:11px;letter-spacing:.9px}aside{overflow-wrap:anywhere}
+#meta{font-size:13px;margin-top:12px}#meta div{border-bottom:1px solid #e7ede8;padding:7px 0}#meta span{color:var(--dim);margin-right:8px}
+.links button{border-bottom:1px solid #e7ede8;width:100%;text-align:left;padding:8px 0;justify-content:space-between;color:var(--teal);gap:3px}.links button:hover{text-decoration:underline}
+details{padding:15px 20px}summary{cursor:pointer;font-weight:600}#diff p{font:13px/1.8 ui-monospace,monospace;overflow-wrap:anywhere}
+#diff{margin-top:12px}footer{font-size:12px;padding-top:13px;padding-bottom:30px}#title,#stats{overflow-wrap:anywhere}
+@media(max-width:1060px){.grid{grid-template-columns:1fr}#scroll{max-height:54vh}}
+@media(max-width:640px){header,main,footer{padding-left:14px;padding-right:14px}.choice{margin-top:4px}#map{display:flex;flex-wrap:wrap;align-content:start;gap:10px;padding:14px;width:auto!important;height:auto!important;min-height:100px}.node{position:static;flex:1 0 43%;max-width:48%}#lines{display:none}.cap{padding:13px}}
+#demo:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;background:#123d39;color:#fff;border-radius:12px;margin:20px 0 -8px;padding:14px 20px}
+#demo strong{font:600 28px/1.3 ui-monospace,monospace;color:#a8f1cb}#demo small{color:#cee0df}#demo p{flex:1 0 220px}
+</style>
+<header><b><i></i>ASSET WORKSPACE</b><span>快照对照　 /　离线只读</span></header>
+<main>
+<div class="row">
+ <div><h1 id="title">项目与资产</h1><p class="sub" id="stats"></p></div>
+ <div class="choice" id="tabs" aria-label="选择快照"></div>
+</div>
+<section hidden id="demo"></section>
+<div class="grid">
+ <section class="card">
+  <div class="cap"><b id="count"></b><div class="legend"><span><i style="background:#48ac85"></i>新增</span><span><i style="background:#d59d3b"></i>需复核</span><span><i style="background:#ce7368"></i>已移出</span></div></div>
+  <div id="scroll"><div id="map"></div></div>
+ </section>
+ <aside><div class="status" id="status"></div><h2 id="name"></h2><div id="meta"></div>
+ <h3>引用了</h3><div class="links" id="out"></div>
+ <h3>被引用</h3><div class="links" id="in"></div></aside>
+</div>
+<details open><summary>两次快照之间的引用变化</summary><div id="diff"></div></details>
+</main>
+<footer>点选资产查看关系与属性。对照基于保存的目录，未读取或校验原件。此副本含元数据，导出后不会跟随权限变化。</footer>
+<script id="payload" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {names,graphs,delta,example}=JSON.parse($("payload").textContent);
+const make=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
+const roles={new:"新增版本",review:"需复核",removed:"已移出",same:"沿用"};
+const state=k=>delta.added.includes(k)?"new":delta.removed.includes(k)?"removed":delta.review.includes(k)?"review":"same";
+let index=1,selected=graphs[1].root;
+function select(k){
+ selected=k;
+ const g=graphs[index],d=g.documents[k],b=g.nodes[k];
+ $("name").textContent=k;
+ $("status").textContent=roles[state(k)]+"  /  "+d.kinds.join(" · ");
+ $("meta").replaceChildren();
+ function field(label,value){
+  const el=make("div","");el.append(make("span",label),document.createTextNode(typeof value==="string"?value:JSON.stringify(value)));
+  $("meta").append(el)
+ }
+ for(const [label,value] of Object.entries(d.attrs))field(label,value);
+ if(d.tags.length)field("标签",d.tags.join(", "));
+ if(d.schemas.length)field("Schema",d.schemas.join(", "));
+ if(b.sha256){field("大小",b.size+" B");field("SHA-256",b.sha256.slice(0,16)+"…")}
+ for(const el of document.querySelectorAll(".node"))el.setAttribute("aria-pressed",String(el.dataset.key===k));
+ for(const dir of ["out","in"]){
+  $(dir).replaceChildren();
+  for(const [src,i,role,dest] of g.edges){
+   if((dir==="out"?src:dest)!==k)continue;
+   const target=dir==="out"?dest:src, link=g.documents[src].links[i];
+   const btn=make("button","");
+   btn.append(make("b",target),make("small",role+" · "+(link.query?"查询":link.ref.includes("@")?"固定":"跟随")));
+   btn.onclick=()=>{select(target);const targetNode=[...document.querySelectorAll(".node")].find(n=>n.dataset.key===target);targetNode.scrollIntoView({block:"nearest",inline:"nearest"})};
+   $(dir).append(btn)
+  }
+  if(!$(dir).children.length)$(dir).append(make("small","—"))
+ }
+ for(const line of document.querySelectorAll("#lines path"))line.setAttribute("stroke",JSON.parse(line.dataset.pair).includes(k)?"#007964":"#bdcdc6")
+}
+function render(idx){
+ index=idx;
+ const g=graphs[idx],map=$("map"),cols=[],pos=new Map(),queue=[[g.root,0]];
+ $("title").textContent=g.root.split("@")[0]+" / 资产关系";
+ if(example){
+  $("title").textContent="同一份项目，两次取数";
+  $("demo").hidden=false;
+  const r=example[idx];
+  $("demo").replaceChildren(make("strong",idx?"21 + 7 = "+r.sum:"合计 "+r.sum),
+   make("p",idx?"4 月修订为 21，5 月新增 7。调查项目随数据更新，审计项目仍保留 4 月初版作为证据。":"当时只有 4 月初版。调查与审计两个项目引用同一份数据，记忆也能追溯到原始证据。"),
+   make("small","合成示例 · 计算产物 "+r.output))
+ }
+ $("count").textContent=Object.keys(g.nodes).length+" 个版本　"+g.edges.length+" 条引用";
+ [...$("tabs").children].forEach((button,i)=>button.setAttribute("aria-pressed",String(i===idx)));
+ const children=new Map();
+ for(const [a,,,b] of g.edges){if(!children.has(a))children.set(a,[]);children.get(a).push(b)}
+ for(const [k,depth] of queue){
+  if(pos.has(k))continue;
+  pos.set(k,null);(cols[depth]??=[]).push(k);
+  for(const next of children.get(k)||[])queue.push([next,depth+1])
+ }
+ const width=cols.length*205-15,height=Math.max(410,...cols.map(col=>col.length*100+22));
+ map.style.width=width+"px";map.style.height=height+"px";map.replaceChildren();
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+ svg.id="lines";svg.setAttribute("width",width);svg.setAttribute("height",height);map.append(svg);
+ cols.forEach((col,x)=>col.forEach((k,y)=>{
+  const left=20+x*205,top=(height-col.length*100)/2+y*100+13;
+  pos.set(k,[left,top+37]);
+  const el=make("button","");el.className="node "+state(k);el.dataset.key=k;el.title=k;
+  el.style.left=left+"px";el.style.top=top+"px";
+  el.append(make("small",g.documents[k].kinds.join(" · ")||"asset"),make("b",k));
+  el.onclick=()=>select(k);map.append(el);
+ }));
+ for(const [a,,,b] of g.edges){
+  let [x,y]=pos.get(a),[u,v]=pos.get(b);
+  const path=document.createElementNS(ns,"path");
+  path.setAttribute("d",u>x?"M"+(x+150)+" "+y+" C"+(x+182)+" "+y+" "+(u-32)+" "+v+" "+u+" "+v:
+   "M"+(x+75)+" "+(y-37)+" C"+(x+75)+" "+(y-55)+" "+(u+75)+" "+(v-55)+" "+(u+75)+" "+(v-37));
+  path.dataset.pair=JSON.stringify([a,b]);path.setAttribute("fill","none");path.setAttribute("stroke-width","1.6");svg.append(path)
+ }
+ select(g.nodes[selected]?selected:g.root)
+}
+$("stats").textContent="新增 "+delta.added.length+" 个版本，移出 "+delta.removed.length+" 个版本，"+delta.review.length+" 个已有资产需要复核。";
+names.forEach((n,i)=>{const btn=make("button",(i?"当前 · ":"历史 · ")+n);btn.onclick=()=>render(i);$("tabs").append(btn)});
+for(const [symbol,list] of [["−",delta.detached],["+",delta.attached]])for(const [a,,r,b] of list)$("diff").append(make("p",symbol+"  "+a+"  — "+r+" →  "+b));
+if(!$("diff").children.length)$("diff").textContent="没有引用变化";
+render(1);
+</script>
+</html>

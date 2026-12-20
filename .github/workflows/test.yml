@@ -19,6 +19,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests
       - run: python handoff.py demo
+      - run: python -m assetspace demo --view demo.workspace.html
+      - run: node tests/check_workspace.js demo.workspace.html
       - run: python -m unittest discover -s tests
         working-directory: research
       - run: python experiment.py --check

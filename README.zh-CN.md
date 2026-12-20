@@ -1,3 +1,19 @@
+# 可组合的个人数字工作空间
+
+**项目结束后，数据、技能和经验如何留给下一个项目？**
+
+项目本身也是资产。一个项目可以引用另一个项目，审计和分析也能共享同一份资料，同时保留各自使用的版本。
+
+[模型、架构、试点和使用说明](docs/WORKSPACE.zh.md) · [可执行示例](assetspace/example.py) · [年报目录适配器](examples/reports.py)
+
+```sh
+python3 -m assetspace demo --view demo.workspace.html
+```
+
+打开生成的页面，切换两次快照，查看同一份资料如何作为计算输入和历史证据。开发预览在本机运行。下面的文件交接工具依然可以独立使用。
+
+---
+
 # handoff.lock
 
 [![Test](https://github.com/JimmyWangJimmy/handoff-lock/actions/workflows/test.yml/badge.svg)](https://github.com/JimmyWangJimmy/handoff-lock/actions/workflows/test.yml)
