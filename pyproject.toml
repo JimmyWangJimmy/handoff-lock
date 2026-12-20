@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "handoff-lock"
+version = "0.1.0"
+description = "A lockfile for AI agent handoffs. See which inputs changed and which tasks to revisit."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+handoff-lock = "handoff:main"
+
+[project.urls]
+Repository = "https://github.com/JimmyWangJimmy/handoff-lock"
+
+[tool.setuptools]
+py-modules = ["handoff"]

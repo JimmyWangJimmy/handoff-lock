@@ -1,0 +1,5889 @@
+[
+  {
+    "mask": 0,
+    "events": [],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 1,
+    "events": [
+      "leave"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 2,
+    "events": [
+      "join"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 3,
+    "events": [
+      "leave",
+      "join"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 4,
+    "events": [
+      "revise"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 5,
+    "events": [
+      "leave",
+      "revise"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 6,
+    "events": [
+      "join",
+      "revise"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 7,
+    "events": [
+      "leave",
+      "join",
+      "revise"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 8,
+    "events": [
+      "move"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 9,
+    "events": [
+      "leave",
+      "move"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "blocked",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 10,
+    "events": [
+      "join",
+      "move"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 11,
+    "events": [
+      "leave",
+      "join",
+      "move"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "blocked",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 12,
+    "events": [
+      "revise",
+      "move"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "blocked",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 13,
+    "events": [
+      "leave",
+      "revise",
+      "move"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "blocked",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 14,
+    "events": [
+      "join",
+      "revise",
+      "move"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "blocked",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 15,
+    "events": [
+      "leave",
+      "join",
+      "revise",
+      "move"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "blocked",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 16,
+    "events": [
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 17,
+    "events": [
+      "leave",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 18,
+    "events": [
+      "join",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 19,
+    "events": [
+      "leave",
+      "join",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 20,
+    "events": [
+      "revise",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 21,
+    "events": [
+      "leave",
+      "revise",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 22,
+    "events": [
+      "join",
+      "revise",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 23,
+    "events": [
+      "leave",
+      "join",
+      "revise",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 24,
+    "events": [
+      "move",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 25,
+    "events": [
+      "leave",
+      "move",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "blocked",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 26,
+    "events": [
+      "join",
+      "move",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 27,
+    "events": [
+      "leave",
+      "join",
+      "move",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "blocked",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 28,
+    "events": [
+      "revise",
+      "move",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "blocked",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 29,
+    "events": [
+      "leave",
+      "revise",
+      "move",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "blocked",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 30,
+    "events": [
+      "join",
+      "revise",
+      "move",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "blocked",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 31,
+    "events": [
+      "leave",
+      "join",
+      "revise",
+      "move",
+      "revoke"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "ok",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "ok",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "blocked",
+        "denied",
+        "ok",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "ok",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "denied",
+        "ok",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 32,
+    "events": [
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 33,
+    "events": [
+      "leave",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 34,
+    "events": [
+      "join",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 35,
+    "events": [
+      "leave",
+      "join",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 36,
+    "events": [
+      "revise",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 37,
+    "events": [
+      "leave",
+      "revise",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 38,
+    "events": [
+      "join",
+      "revise",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 39,
+    "events": [
+      "leave",
+      "join",
+      "revise",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 40,
+    "events": [
+      "move",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 41,
+    "events": [
+      "leave",
+      "move",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "blocked",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 42,
+    "events": [
+      "join",
+      "move",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 43,
+    "events": [
+      "leave",
+      "join",
+      "move",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "blocked",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 44,
+    "events": [
+      "revise",
+      "move",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "blocked",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 45,
+    "events": [
+      "leave",
+      "revise",
+      "move",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "blocked",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 46,
+    "events": [
+      "join",
+      "revise",
+      "move",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "blocked",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 47,
+    "events": [
+      "leave",
+      "join",
+      "revise",
+      "move",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "blocked",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "ok",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 48,
+    "events": [
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 49,
+    "events": [
+      "leave",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 50,
+    "events": [
+      "join",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 51,
+    "events": [
+      "leave",
+      "join",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 52,
+    "events": [
+      "revise",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 53,
+    "events": [
+      "leave",
+      "revise",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 54,
+    "events": [
+      "join",
+      "revise",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 55,
+    "events": [
+      "leave",
+      "join",
+      "revise",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 56,
+    "events": [
+      "move",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 57,
+    "events": [
+      "leave",
+      "move",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "blocked",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 58,
+    "events": [
+      "join",
+      "move",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 59,
+    "events": [
+      "leave",
+      "join",
+      "move",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "ok",
+        "blocked",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 60,
+    "events": [
+      "revise",
+      "move",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "blocked",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 61,
+    "events": [
+      "leave",
+      "revise",
+      "move",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "blocked",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    }
+  },
+  {
+    "mask": 62,
+    "events": [
+      "join",
+      "revise",
+      "move",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "ok",
+        "substituted",
+        "blocked",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "ok",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ]
+    }
+  },
+  {
+    "mask": 63,
+    "events": [
+      "leave",
+      "join",
+      "revise",
+      "move",
+      "revoke",
+      "damage"
+    ],
+    "arms": {
+      "query": [
+        "missing",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "extra"
+      ],
+      "head": [
+        "ok",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "path": [
+        "ok",
+        "ok",
+        "blocked",
+        "denied",
+        "integrity",
+        "absent"
+      ],
+      "cached": [
+        "ok",
+        "ok",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "absent"
+      ],
+      "pin": [
+        "ok",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "absent"
+      ]
+    },
+    "live": {
+      "query": [
+        "absent",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "ok"
+      ],
+      "head": [
+        "extra",
+        "ok",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "path": [
+        "extra",
+        "substituted",
+        "blocked",
+        "denied",
+        "integrity",
+        "missing"
+      ],
+      "cached": [
+        "extra",
+        "substituted",
+        "ok",
+        "stale_grant",
+        "integrity",
+        "missing"
+      ],
+      "pin": [
+        "extra",
+        "substituted",
+        "ok",
+        "denied",
+        "integrity",
+        "missing"
+      ]
+    }
+  }
+]

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>StillRef — 交接之后</title>
+<style>
+*{box-sizing:border-box}body{--ink:#122c30;--muted:#53696a;--paper:#f7f6ef;--teal:#06655b;--rust:#a8341b;--rule:#cfd7cd;margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif}
+main{margin:auto;max-width:1140px;padding:24px 36px 44px}
+header,.line,footer,.score{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font:700 27px Georgia;letter-spacing:-1px;display:flex;align-items:center;gap:10px}svg{vertical-align:middle}
+header{border-bottom:1px solid var(--ink);padding-bottom:16px}small,.eyebrow,code,.mini{font:12px/1.55 ui-monospace,monospace;letter-spacing:.06em;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:36px 0 28px}
+h1{font-size:clamp(28px,3.7vw,45px);line-height:1.24;letter-spacing:-.045em;margin:0 0 12px}p{margin:0;color:var(--muted)}.hero b{font-family:Georgia;font-style:italic;color:var(--teal)}
+.panel{border:1px solid var(--rule);border-radius:14px;background:#fffef9;padding:20px 24px;margin-bottom:24px}h2{font-size:17px;margin:0}
+.controls{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0 6px}
+button{font:inherit;cursor:pointer;color:inherit;border:none;background:none;border-radius:8px;padding:4px 8px}button:focus-visible{outline:3px solid #e4aa25;outline-offset:3px}
+.toggle{text-align:left;padding:13px;background:#f0f1ec;border:1px solid transparent}
+.toggle[aria-pressed=true]{background:#ddefe6;color:#075347;border-color:#8cbdaa}
+.toggle strong{display:block;font-size:15px}.toggle span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.toggle strong:before{content:"＋ ";font-weight:400}.toggle[aria-pressed=true] strong:before{content:"✓ "}
+.ghost{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.result{background:var(--ink);color:#fff;padding:14px 20px;border-radius:10px;margin:14px 0 20px;display:flex;gap:18px;align-items:center}
+#badge{font-weight:750;white-space:nowrap;font-size:17px;color:#a0f3c8}.result.fail #badge{color:#ffc4ac}#why{font-size:14px;border-left:1px solid #71918c;padding-left:18px}
+.matrix{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:center;font-size:14px}
+td,th{border-bottom:1px solid #e3e7df;padding:10px 4px}thead th{font-weight:500;font-size:13px;color:var(--muted)}
+th:first-child{text-align:left}th button{font-weight:600;font-size:14px;min-width:125px;text-align:left}
+tr.sel{background:#eef4ec}tr.sel button{background:var(--ink);color:white}td span{display:inline-block;min-width:64px;padding:3px 6px;border-radius:4px}
+.ok{color:var(--teal)}.neutral{color:#627573;background:#eef0eb}.bad{color:var(--rust);background:#ffe7d9;font-weight:650}.abs{color:#859591}
+.scorebar{display:inline-block;height:6px;width:58px;background:#dce6dd;overflow:hidden;border-radius:9px;margin-right:7px;vertical-align:middle}
+.scorebar i{display:block;background:var(--teal);height:100%}
+.legend{font-size:13px;margin-top:16px}.note{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:12px 0 26px}
+.note article{padding:6px 0 0}.note p{font-size:14px;margin-top:6px}footer{border-top:1px solid var(--rule);padding-top:14px}
+#code{font-size:12px;font-family:monospace}#seal{border:1px solid var(--rule);border-radius:12px;padding:14px 20px;font-family:monospace;color:var(--muted)}
+#seal strong{display:block;color:var(--teal);font:600 26px Georgia}
+@media(max-width:900px){.controls{grid-template-columns:repeat(3,1fr)}main{padding:20px}.panel{padding:16px}#seal{display:none}.hero{grid-template-columns:1fr}}
+@media(max-width:590px){.note{grid-template-columns:1fr;gap:12px}.controls{grid-template-columns:repeat(2,1fr)}.result{align-items:start;flex-direction:column;gap:6px}#why{border:none;padding:0}.hero{padding:24px 0}header small{font-size:10px}.matrix th:first-child{position:sticky;left:0;background:#fffef9;z-index:1}.panel{padding:12px}main{padding:15px}th button{min-width:100px}}
+#pinmode[aria-pressed=true],#livemode[aria-pressed=true]{background:var(--teal);color:white}button.ghost{white-space:nowrap}</style>
+<main>
+<header><div class="logo"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 36 34"><path d="M3 25V5h20v20Z" fill="none" stroke="#076759" stroke-width="3"/><path d="M12 30V10h20v20Z" fill="#122c30"/><circle cx="22" cy="20" r="4" fill="#a0f3c8"/></svg>StillRef</div><small>REPLAY LAB　/　01　·　离线实验</small></header>
+<div class="hero"><div><h1>一周后，另一个 Agent 接手了。</h1><p>上周，采集助手选中了 A 到 E 五份资料。今天，分析助手要复现当时的选择。<br>试着移动文件、更新内容或撤回授权，观察五种交接方式各自会读到什么。</p></div><div id="seal"><small>SCENARIO</small><strong id="counter"></strong><span id="code"></span></div></div>
+<div class="panel">
+<div class="line"><h2>这期间，发生了什么？</h2><div><button class="ghost" id="reset">全部还原</button><button class="ghost" id="all">全部发生</button></div></div>
+<div class="controls" id="controls"></div>
+</div>
+<div class="line"><h2>五种交接方式</h2><div><button id="pinmode" aria-pressed="true">复现上周</button> <button id="livemode" aria-pressed="false">查询今天</button></div><small>选择行名查看规则　·　横向滚动查看完整结果</small></div>
+<div id="result" class="result" aria-live="polite"><span id="badge"></span><span id="why"></span></div>
+<div class="matrix"><table><thead><tr><th>交接规则</th><th>A · 笔记</th><th>B · 表格</th><th>C · 音频</th><th>D · 记录</th><th>E · 二进制</th><th>F · 补录</th><th>全场景符合数</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="legend" id="legend">“已拒绝”和“拦损坏”是预期的保护行为。F 在交接时没有入选，正确结果是“未选”。红色标出偏离约定的结果。</p>
+<div class="note"><article><h2>固定过去的选择</h2><p>重放时保留上周的成员和精确版本。要了解今天有什么新资料，请发起一次新查询。两种任务有不同的正确答案。</p></article><article><h2>重新检查今天的权限</h2><p>交接单让接手者知道有哪些条目。读取时仍须验证当前授权和文件内容。已经交付过的副本无法靠撤权追回。</p></article></div>
+<footer><small>StillRef　/　v0.1　·　合成数据</small><small>来自 Python 实测记录的静态回放　·　64 种组合等权　·　非真实使用成功率</small></footer></main>
+<script>
+const traces=/*TRACES*/[];
+const events=[['移出分类','A 取消原标签'],['新增成员','F 加入同一分类'],['发布新版','B 的数值从 2 改成 20'],['迁移文件','C 原路径被复用'],['撤回授权','D 禁止分析助手读取'],['内容损坏','E 的字节被改写']];
+const arms={query:['重新查询','按今天的分类和最新版本重新筛选，使用当前权限。'],head:['固定成员','保留原来的清单，但每个条目都取最新版。'],path:['保存路径','按旧路径寻找原件并验证摘要，路径被替换时会中断。'],cached:['沿用旧授权','保存成员和版本，沿用交接时的授权。这是实验对照，不能用于实际授权。'],pin:['StillRef','固定成员和版本，查找当前位置，重新检查授权和内容。']};
+const labels={ok:'原件',denied:'已拒绝',integrity:'拦损坏',absent:'未选',extra:'多取',missing:'漏取',substituted:'错版本',blocked:'找不到原件',stale_grant:'越权读取',unsafe:'误放行',wrong_status:'错误状态'};
+const pass=['ok','denied','integrity','absent'];
+const get=id=>document.getElementById(id);
+let mode='arms';const frozenLegend=get('legend').textContent;let mask=63,selected='pin';
+events.forEach(([title,sub],i)=>{const b=document.createElement('button');b.className='toggle';b.innerHTML='<strong>'+title+'</strong><span>'+sub+'</span>';b.onclick=()=>{mask^=1<<i;draw()};get('controls').appendChild(b)});
+const exact=a=>a.every(x=>pass.includes(x));
+function choose(m){mode=m;get('pinmode').setAttribute('aria-pressed',String(m==='arms'));get('livemode').setAttribute('aria-pressed',String(m==='live'));draw()}
+get('pinmode').onclick=()=>choose('arms');get('livemode').onclick=()=>choose('live');
+function draw(){
+ get('legend').textContent=mode==='arms'?frozenLegend:'当前目标是获取今天的成员与最新版。若 A 已移出、F 已加入、B 已更新，则应排除 A、纳入 F 并返回新版 B。';
+
+ const tr=traces[mask],result=tr[mode][selected],errors=result.filter(x=>!pass.includes(x));
+ Array.from(get('controls').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(Boolean(mask&(1<<i)))));
+ get('counter').textContent=String(mask+1).padStart(2,'0')+' / 64';
+ get('code').textContent=tr.events.length+' 项变化';
+ get('result').className=errors.length?'result fail':'result';
+ get('badge').textContent=errors.length?errors.length+' 处偏差':'符合约定';
+ get('why').textContent=arms[selected][1]+(errors.length?' 本次出现'+errors.map(x=>labels[x]).join('、')+'。':'');
+ get('rows').innerHTML=Object.entries(arms).map(([k,[name]])=>{
+ const n=traces.filter(t=>exact(t[mode][k])).length;
+ return '<tr class="'+(selected===k?'sel':'')+'"><th scope="row"><button aria-pressed="'+(selected===k)+'" data-id="'+k+'">'+name+'</button></th>'+tr[mode][k].map((x,i)=>'<td><span class="'+(!pass.includes(x)?'bad':x==='ok'?'ok':x==='absent'?'abs':'neutral')+'"> '+(x==='ok'&&i===1&&mode==='live'&&(mask&4)?'新版':labels[x])+'</span></td>').join('')+'<td><span class="scorebar"><i style="width:'+n/64*100+'%"></i></span>'+n+'/64</td></tr>'}).join('');
+ get('rows').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.id;draw();get('rows').querySelector('[aria-pressed="true"]').focus({preventScroll:true})});
+}
+get('all').onclick=()=>{mask=63;draw()};get('reset').onclick=()=>{mask=0;draw()};draw();
+</script></html>

@@ -1,0 +1,6 @@
+strategy,exact,live_exact,ok,missing,extra,substituted,blocked,stale_grant,denied,integrity,wrong_status,unsafe
+query,8,64,192,32,32,32,0,0,32,32,0,0
+head,32,16,224,0,0,32,0,0,32,32,0,0
+path,32,4,224,0,0,0,32,0,32,32,0,0
+cached,32,4,256,0,0,0,0,32,0,32,0,0
+pin,64,8,256,0,0,0,0,0,32,32,0,0

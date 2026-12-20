@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="304" viewBox="0 0 1024 304" role="img" aria-labelledby="t d">
+<title id="t">One input changed. Which work can you reuse?</title>
+<desc id="d">The changed sample makes analysis stale and publishing blocked. The design task still matches the logo.</desc>
+<rect width="1024" height="304" fill="#10242a" rx="18"/>
+<g font-family="ui-monospace,Menlo,Consolas,monospace">
+<text x="38" y="46" fill="#a6e7d5" font-size="20">$ handoff-lock check</text>
+<text x="982" y="45" text-anchor="end" fill="#afc4c8" font-size="14">3 TASKS  /  2 INPUTS</text>
+<path d="M38 68H986" stroke="#34525a"/>
+<g fill="none" stroke-width="2.5"><path d="M259 126H373M631 126H734" stroke="#e5ba89"/><path d="M259 234H373" stroke="#8bdac2"/></g>
+<path d="M363 119l11 7-11 7M724 119l11 7-11 7" fill="#e5ba89"/><path d="M363 227l11 7-11 7" fill="#8bdac2"/>
+<g fill="#1a343d" stroke="#3a5660"><rect x="38" y="91" width="221" height="70" rx="9"/><rect x="38" y="199" width="221" height="70" rx="9"/></g>
+<g fill="#f6f7f4" font-size="20"><text x="57" y="120">sample.csv</text><text x="57" y="228">logo.svg</text></g>
+<g font-size="16"><text x="57" y="144" fill="#ffb18c">12  →  21</text><text x="57" y="252" fill="#94e7cc">unchanged</text></g>
+<rect x="378" y="91" width="253" height="70" rx="9" fill="#422c2b" stroke="#d3876b"/>
+<rect x="739" y="91" width="247" height="70" rx="9" fill="#3c372a" stroke="#c4aa69"/>
+<rect x="378" y="199" width="253" height="70" rx="9" fill="#123d37" stroke="#4aae98"/>
+<g font-size="20" fill="#fff"><text x="396" y="133">analyze</text><text x="757" y="133">publish</text><text x="396" y="241">design</text></g>
+<g font-weight="bold" text-anchor="end" font-size="17"><text x="612" y="132" fill="#ffae8b">STALE</text><text x="967" y="132" fill="#f9d28d">BLOCKED</text><text x="612" y="240" fill="#89e8cb">OK</text></g>
+<text x="740" y="230" font-size="16" fill="#a8c6c6">Only revisit what</text><text x="740" y="252" font-size="16" fill="#a8c6c6">depends on the edit.</text>
+</g></svg>
