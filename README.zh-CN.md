@@ -1,5 +1,7 @@
 # handoff.lock
 
+[![Test](https://github.com/JimmyWangJimmy/handoff-lock/actions/workflows/test.yml/badge.svg)](https://github.com/JimmyWangJimmy/handoff-lock/actions/workflows/test.yml)
+
 **换一个 AI 助手接着做，上次的结论还能用吗？**
 
 一条命令检查上次任务依赖的文件。它会列出发生变化的输入、受影响的后续任务，以及仍可复用的工作。

@@ -1,5 +1,7 @@
 # handoff.lock
 
+[![Test](https://github.com/JimmyWangJimmy/handoff-lock/actions/workflows/test.yml/badge.svg)](https://github.com/JimmyWangJimmy/handoff-lock/actions/workflows/test.yml)
+
 **Your agent remembers yesterday’s files. Do they still match?**
 
 Pin the inputs behind a task. When you come back in another session, run one command to see what changed, which work depends on it, and what you can still reuse.
