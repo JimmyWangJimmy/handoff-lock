@@ -2,6 +2,8 @@
 
 Use the [local project desk](docs/DESK.zh.md) to record the next step, associate installed skills and flag changed references on resume. The optional browser UI runs on loopback and uses a local owner session.
 
+[Check existing Python and Node environments](docs/ENVIRONMENTS.md) before setting up another one. The owner CLI detects changed manifests and broken interpreter links.
+
 **When a project ends, which parts can the next one reuse?**
 
 A project is an asset. Other projects can reference it alongside data, memories, skills and results. An audit can keep yesterday's evidence while an analysis picks up today's corrections. Both point to the same library.

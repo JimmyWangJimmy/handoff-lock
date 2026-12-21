@@ -14,7 +14,9 @@ function element() {
 function Option(label, value) {return {label,value}}
 const sample = {snapshot:"desk-1",items:[
   {kind:"project",id:"p",title:"Example",folder:"~/demo",last_signal:"2020-01-02",
-   ref:"p@1",links:[],manifests:["package.json"],locks:[],local_env:[],git:true},
+   ref:"p@1",links:[],runtime_snapshot:"runtimes-1",environments:[
+     {path:"~/demo/.venv",engine:"python",status:"recovered",count:4,version:"3.13.11",interpreter:"~/recovery/bin/python"}],
+   manifests:["package.json"],locks:[],local_env:[],git:true},
   {kind:"skill",id:"s",title:"Skill",folder:"~/skills/a",ref:"s@1",sha256:"abc",
    links:[],copies:1,entries:[{client:"first"},{client:"second",alias:true}]}
 ]};
@@ -44,6 +46,10 @@ async function exercise(live) {
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(dom.list.children[0].dataset.key,"p");
   assert.equal(dom.new.hidden,!live);
+  assert(dom.detail.children.some(c=>c.textContent==="运行环境 · runtimes-1"));
+  dom.facet.value="recovery";dom.facet.onchange();
+  assert.equal(dom.count.textContent,"1 项");
+  dom.reset.onclick();
   dom.metrics.children[2].onclick();
   assert.equal(dom.list.children[0].dataset.key,"s");
   dom.search.value="no match";dom.search.oninput();

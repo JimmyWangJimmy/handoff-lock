@@ -280,6 +280,8 @@ def overview(w):
                 row["review"] = [link["ref"] for link in row["links"]
                                  if link["role"] in ("project", "skill")
                                  and items.get(parse(link["ref"])[0], {}).get("ref") != link["ref"]]
+        from .environments import for_desk
+        for_desk(w, (x for x in items.values() if x["kind"] == "project"))
         return dict(snapshot=snapshot, items=list(items.values()))
 
 

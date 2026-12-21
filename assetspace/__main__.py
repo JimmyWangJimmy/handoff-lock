@@ -17,6 +17,12 @@ def parser():
     p.add_argument("--root", default=".assetspace", help="trusted workspace directory")
     p.add_argument("--mount", action="append", default=[], metavar="NAME=DIR")
     sub = p.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("env-index", help="freeze an explicit reviewed list of runtime directories")
+    s.add_argument("json_file", type=Path)
+    s.add_argument("--expect", help="current runtime snapshot when replacing the inventory")
+    s = sub.add_parser("env", help="compare one project with its registered environments")
+    s.add_argument("folder", nargs="?", default=".")
+    s.add_argument("--name", help="exact environment directory name")
     sub.add_parser("init", help="create an empty workspace in a new directory")
     demo = sub.add_parser("demo", help="run the synthetic example in a temporary workspace")
     demo.add_argument("--view", type=Path, help="save the example as a new offline HTML file")
@@ -78,6 +84,11 @@ def parser():
 
 def execute(w, args):
     cmd = args.cmd
+    if cmd in ("env-index", "env"):
+        from .environments import lookup, register
+        if cmd == "env":
+            return lookup(w, args.folder, args.name)
+        return register(w, json.loads(args.json_file.read_text(encoding="utf-8")), args.expect)
     if cmd == "init":
         return {"created": True}
     if cmd == "seed":

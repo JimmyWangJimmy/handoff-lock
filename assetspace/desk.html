@@ -113,7 +113,7 @@ function switchTab(kind,f="",wanted=""){
  if(!changeAllowed())return;
  tab=kind;filter=f;current=wanted;$("search").value="";$("list").scrollTop=0;
  for(const b of $("nav").children)b.setAttribute("aria-pressed",String(b.dataset.tab===tab));
- const opts={project:[["","所有项目"],["next","有下一步"],["cold","90 天未见更新"],["unknown","日期未知"],["git","Git 标记"],["manual","无工程清单"]],
+ const opts={project:[["","所有项目"],["next","有下一步"],["cold","90 天未见更新"],["unknown","日期未知"],["git","Git 标记"],["manual","无工程清单"],["runtime","已登记环境"],["recovery","有恢复环境"]],
  skill:[["","所有技能"],["shared","多个入口"],["divergent","同名不同内容"],["copy","入口文件相同"]],
  memory:[["","所有记录"],["review","待复核"]]}[tab];
  const facets=items.filter(x=>x.kind===tab).flatMap(x=>tab==="skill"?x.entries.map(e=>e.client):tab==="project"?[x.group]:[x.state]);
@@ -125,6 +125,7 @@ function matches(x){
  if(!filter)return true;
  if(filter.startsWith("facet:")){const key=filter.slice(6);return x.kind==="project"?x.group===key:x.kind==="skill"?x.entries.some(e=>e.client===key):x.state===key}
  switch(filter){
+ case "runtime":return x.environments?.length;case "recovery":return x.environments?.some(e=>e.status==="recovered");
  case "cold":return cold(x);case "next":return recent(x)?.next;case "unknown":return !x.last_signal;
  case "git":return x.git;case "manual":return !x.manifests.length;
  case "shared":return x.entries.length>1;case "divergent":return x.divergent;
@@ -174,6 +175,17 @@ function show(){
   const tags=el("div","","tags");
   for(const t of [x.group,x.linked_git?"Git 指针":x.git?"Git":"",...x.manifests,...x.locks,...x.local_env].filter(Boolean))tags.append(pill(t));
   d.append(tags,el("small","最近修改信号　"+(x.last_signal||"未知")));
+  if(x.environments?.length){
+   d.append(el("h3","运行环境 · "+x.runtime_snapshot),el("small","以下为登记时的状态。使用前请在对应目录运行 assetspace env。"));
+   const labels={present:"已登记",broken:"解释器缺失",recovered:"独立恢复环境",unverified:"待检查"};
+   for(const e of x.environments){
+    const c=el("div","","note");
+    c.append(el("strong",e.engine+" "+(e.version||"")+" · "+labels[e.status]),el("div",e.path,"code"));
+    if(e.interpreter)c.append(el("div",e.interpreter,"code"));
+    c.append(el("small",e.count+" 个可见依赖"+(e.review?" · 低活动，保留待复核":"")));
+    d.append(c)
+   }
+  }
   const nested=links(x,"contains");if(nested.length)d.append(el("h3","下级项目"),...nested.map(jump));
   for(const a of items.filter(a=>a.kind==="project"&&links(a,"contains").includes(x.id)))d.append(el("h3","所在项目"),jump(a.id))
  }else{
