@@ -49,3 +49,26 @@ Read the JSON `status` even when the process exits successfully. The lookup matc
 - Node inventory uses visible top-level package versions and selected installation marker hashes. Links into the same .pnpm directory are supported. Other links are skipped and reported. Neither inventory proves package file integrity.
 - Optional recovery uses a user-prepared directory at `CATALOG/recovered/NAME`. Set `fallback` to that name. AssetSpace checks interpreter availability, version and distribution names. It never rewrites the broken environment. Use a trusted source and verify imports separately.
 - A snapshot contains local paths and metadata. It cannot recreate source code, data, native dependencies or credentials. Keep the database, HTML exports and CLI private. The owner desk adds environment hints at display time. A previously granted project snapshot does not acquire them. Existing MCP readers need separate explicit grants for the runtime snapshot and its exact revisions.
+
+## A dedicated environment check for assistants
+
+The optional MCP extra provides a separate stdio process with one tool, `check_environment`. It does not open the catalog, enumerate projects, return package lists, or run project commands. Keep the owner CLI, database and policy files outside an untrusted client's file permissions. This service limits what its tool can do. It cannot constrain other shell tools running under your account.
+
+After reviewing an inventory, choose exact revisions from the snapshot.
+
+```sh
+assetspace find runtimes-1 --kind environment --limit 50
+assetspace env-share runtimes-1 my-reader --ref 'runtime-REPLACE_WITH_ID@1'
+```
+
+Replace the example ref with a returned value. Repeat `--ref` for more. Only use `--all` in place of those flags if this client should check every entry in that snapshot. The command creates a new private file inside the catalog directory and refuses to overwrite an existing policy.
+
+In a trusted MCP client, set the stdio command to the absolute Python executable where the package with the agent extra is installed. Pass the following arguments, replacing the last one with the absolute policy path returned above.
+
+```json
+["-IB", "-m", "assetspace.runtime_mcp", "/absolute/path/to/my-reader.runtime.json"]
+```
+
+Supply an exact absolute project folder to the tool. A path outside the selection, an alias, or a parent does not trigger a search. A match reveals the registered environment name, state and, when unambiguous, the unchanged Python interpreter path. A client that guesses an exact registered folder can learn this information. Select only appropriate records.
+
+The policy contains local paths and metadata fingerprints. Reindexing never expands it. The server rereads this file for every request. Removing or moving it disables new lookups, including on an established connection. Use a new label to rotate access. Only an owner should create policies. Keep them outside version control and avoid sharing a parent directory with other users.

@@ -23,6 +23,12 @@ def parser():
     s = sub.add_parser("env", help="compare one project with its registered environments")
     s.add_argument("folder", nargs="?", default=".")
     s.add_argument("--name", help="exact environment directory name")
+    s = sub.add_parser("env-share", help="create a private, snapshot-pinned lookup policy")
+    s.add_argument("snapshot")
+    s.add_argument("label")
+    selection = s.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--ref", action="append", default=[])
+    selection.add_argument("--all", action="store_true")
     sub.add_parser("init", help="create an empty workspace in a new directory")
     demo = sub.add_parser("demo", help="run the synthetic example in a temporary workspace")
     demo.add_argument("--view", type=Path, help="save the example as a new offline HTML file")
@@ -89,6 +95,9 @@ def execute(w, args):
         if cmd == "env":
             return lookup(w, args.folder, args.name)
         return register(w, json.loads(args.json_file.read_text(encoding="utf-8")), args.expect)
+    if cmd == "env-share":
+        from .runtime_mcp import export
+        return export(w, args.snapshot, args.label, refs=args.ref, all_entries=args.all)
     if cmd == "init":
         return {"created": True}
     if cmd == "seed":
