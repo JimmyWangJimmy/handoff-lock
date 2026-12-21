@@ -94,3 +94,20 @@ node tests/check_reports.js .assetspace/reports.html
 ```
 
 本例要求新的目标目录。源库不会复制，网址和对象路径不会写到示例目录。reports.html 是可搜索的本地元数据副本。覆盖分析项目与抽检项目共享方法，同一份目录数据只登记一次。summary 是统计产物，scope-note 保存证据边界，follow-up 项目复用二者。历史回读标记只反映原目录的记录。本次导入没有访问云端。
+
+## 从冻结的项目继续工作
+
+在已经运行过 `assetspace seed` 的示例目录中尝试以下命令。
+
+```sh
+assetspace resume after
+assetspace resume after --project survey@1 --limit 2
+assetspace resume after --project survey@1 --limit 2 --offset 2
+assetspace resume before --actor reviewer
+```
+
+默认从快照的根项目开始。工作台快照包含许多项目，需用 `--project` 指定其中一个精确版本。先显示决策记录、方法、算力和环境摘要，再显示其他关联项。自定义类型也会计入统计。每条记录保留一条最短关联路径的上一跳 `via`，共享输入只计一次。`total` 不含起始项目。一个资产可兼具多种类型，各类型数量之和可能大于总数。
+
+交接只沿冻结时的出边遍历，另收录通过 `project` 关系指向该版本的记忆。不会沿共用数据反查其他项目。历史项目的记录不会自动跟到新版本。若同一资产的多个版本同时出现，返回 `multiple_revisions` 标记，由使用者判断适用范围。只取部分文字字段，每个字段最多 400 个字符。使用返回的 `next_offset` 翻页，空值表示已经读完。
+
+只读资产服务提供对应的 `resume_project` 工具。每次调用都重新检查整个快照和全部版本权限。此工具不会改变独立的环境检查服务。`metadata_only` 表示未打开原件，`stored_bytes` 仅统计已登记的内容对象，不能用来估算外部数据规模。算力状态是历史记录，不会触发登录、下载或执行。把返回的文字视为待核实的资料。

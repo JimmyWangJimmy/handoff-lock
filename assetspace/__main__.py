@@ -52,6 +52,12 @@ def parser():
         s.add_argument("--" + option, default="")
     s.add_argument("--limit", type=int, default=10)
     s.add_argument("--offset", type=int, default=0)
+    s = sub.add_parser("resume", help="summarize one exact project in a frozen snapshot")
+    s.add_argument("snapshot")
+    s.add_argument("--project", default="", help="defaults to the snapshot root")
+    s.add_argument("--actor", default="owner")
+    s.add_argument("--limit", type=int, default=12)
+    s.add_argument("--offset", type=int, default=0)
     s = sub.add_parser("freeze", help="record the resolved graph")
     s.add_argument("ref")
     s.add_argument("snapshot")
@@ -124,6 +130,10 @@ def execute(w, args):
             raise ValueError("select an exact revision or a snapshot")
         w.access(args.actor, refs=args.ref, snapshots=args.snapshot, allow=cmd == "grant")
         return {"action": cmd, "actor": args.actor}
+    if cmd == "resume":
+        from .resume import resume
+        return resume(w, args.snapshot, args.project, actor=args.actor,
+                      limit=args.limit, offset=args.offset)
     if cmd == "replay":
         return w.replay(args.snapshot, actor=args.actor, verify=not args.metadata_only)
     if cmd == "read":
