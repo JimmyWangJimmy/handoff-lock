@@ -1,3 +1,23 @@
+# 可组合的个人数字工作空间
+
+[本机项目工作台](docs/DESK.zh.md) 可以登记已有项目和技能，记录下一步，在相关信息发生变化时提示复核。支持本机交互页面和只读快照。
+
+[项目环境登记](docs/DESK.zh.md#多个助手共用环境记录)支持在安装前检查现有 Python 和 Node 环境，识别解释器断链、清单变化和多个候选环境。
+
+**项目结束后，数据、技能和经验如何留给下一个项目？**
+
+项目本身也是资产。一个项目可以引用另一个项目，审计和分析也能共享同一份资料，同时保留各自使用的版本。
+
+[模型、架构、试点和使用说明](docs/WORKSPACE.zh.md) · [可执行示例](assetspace/example.py) · [年报目录适配器](examples/reports.py)
+
+```sh
+python3 -m assetspace demo --view demo.workspace.html
+```
+
+打开生成的页面，切换两次快照，查看同一份资料如何作为计算输入和历史证据。开发预览在本机运行。下面的文件交接工具依然可以独立使用。
+
+---
+
 # handoff.lock
 
 [![Test](https://github.com/JimmyWangJimmy/handoff-lock/actions/workflows/test.yml/badge.svg)](https://github.com/JimmyWangJimmy/handoff-lock/actions/workflows/test.yml)

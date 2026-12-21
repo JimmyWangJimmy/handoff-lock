@@ -10,3 +10,9 @@ build/
 dist/
 .env*
 .DS_Store
+.assetspace/
+*.workspace.html
+
+# Default example directories
+/lab/
+/media/

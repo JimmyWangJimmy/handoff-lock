@@ -1,3 +1,38 @@
+# Composable asset workspace
+
+Use the [local project desk](docs/DESK.zh.md) to record the next step, associate installed skills and flag changed references on resume. The optional browser UI runs on loopback and uses a local owner session.
+
+[Check existing Python and Node environments](docs/ENVIRONMENTS.md) before setting up another one. The owner CLI detects changed manifests and broken interpreter links.
+
+**When a project ends, which parts can the next one reuse?**
+
+A project is an asset. Other projects can reference it alongside data, memories, skills and results. An audit can keep yesterday's evidence while an analysis picks up today's corrections. Both point to the same library.
+
+[中文设计与使用](docs/WORKSPACE.zh.md) · [Python API](assetspace/catalog.py) · [Example](assetspace/example.py) · [Research](research/README.md)
+
+## Run the development preview
+
+From this checkout, use Python 3.9+ with no runtime dependencies for the core. The optional HTML view is in Chinese.
+
+```sh
+python3 -m assetspace demo --view demo.workspace.html
+python3 -m assetspace --root lab seed
+python3 -m assetspace --root lab compare before after --actor analyst
+python3 -m assetspace --root lab find before --kind table --actor reviewer
+python3 -m assetspace --root lab plan after survey@1 input count
+python3 -m assetspace --root lab sum after survey@1 input count rerun
+```
+
+The first command runs in a temporary directory and saves an offline view. The remaining commands use a new directory named lab. April changes from 12 to 21 and May adds 7. The new calculation returns 28. The audit retains 12. The output becomes another asset with precise input references.
+
+A revision pins a definition. A snapshot pins the entire resolved graph, including query results. Each reader needs the snapshot and all its exact members. A revoked grant blocks the selection. Local owner commands and SQLite files are trusted. Protect them from readers. Exported HTML contains metadata and cannot be revoked.
+
+The core includes a versioned SQLite catalog, open field definitions, local file replicas, a bounded local calculation and optional read-only MCP tools. The [SQLite example](examples/reports.py) illustrates one domain adapter. Remote storage, cloud billing, remote dispatch and operating-system isolation remain outside this preview.
+
+The original file checker below is an independent component and still works as a single file.
+
+---
+
 # handoff.lock
 
 [![Test](https://github.com/JimmyWangJimmy/handoff-lock/actions/workflows/test.yml/badge.svg)](https://github.com/JimmyWangJimmy/handoff-lock/actions/workflows/test.yml)

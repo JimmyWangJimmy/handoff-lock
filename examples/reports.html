@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>年报工作区 · 本地试点</title>
+<style>
+:root{--ink:#142e34;--teal:#006c5b;--grey:#52686e;--edge:#dae2df}
+*{box-sizing:border-box}body{font:14px/1.65 system-ui,sans-serif;color:var(--ink);background:#f4f6f4;margin:0}
+main{width:min(1250px,93%);margin:auto}header,.row,nav,.bar,.pages{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header,.row,.pages{justify-content:space-between}header{padding:25px 0 19px;border-bottom:1px solid var(--edge)}
+header strong{letter-spacing:2px;font:700 13px ui-monospace,monospace}header i{display:inline-block;background:#087765;width:13px;height:13px;box-shadow:5px 5px #9bdace;margin-right:17px;border-radius:3px}
+h1{font-size:clamp(28px,3.5vw,43px);margin:22px 0 4px;letter-spacing:-1.4px}h2{font-size:15px;margin:0 0 16px}p{margin:0}small,p,footer,.pages{color:var(--grey);font-size:13px}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d3deda;border-radius:7px;padding:8px 13px;max-width:100%}button,select{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],button:hover:not(:disabled){background:#13463f;color:white;border-color:#13463f}
+nav{gap:6px;margin-top:22px}
+.cards,.grid{display:grid;gap:16px;margin:22px 0 16px}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:white;padding:20px;border:1px solid var(--edge);border-radius:13px;min-width:0}
+.cards .card:first-child{background:#103b37;border-color:#103b37;color:white}.cards .card:first-child small{color:#c8e3db}
+.cards b{display:block;font-size:clamp(23px,2.8vw,34px);font-weight:550;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.grid{grid-template-columns:minmax(0,1fr) 306px;margin-top:0;align-items:start}
+.bar{gap:9px}input{flex:1;min-width:140px}.table{overflow:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}td,th{white-space:nowrap;padding:11px 9px;border-bottom:1px solid #edf1ef}th{color:var(--grey);font-weight:550;background:#f3f7f6}tbody tr:hover{background:#f4faf8}
+td:nth-child(3){max-width:320px;overflow:hidden;text-overflow:ellipsis}
+td:last-child{font-size:12px;color:#637176}td.ok{color:var(--teal);font-weight:600}
+.pages button{padding:5px 11px;margin-left:5px}
+aside{display:grid;gap:16px}#years button{width:100%;border:0;text-align:left;padding:7px 5px;display:grid;gap:8px;grid-template-columns:40px 1fr 26px;align-items:center;font:13px ui-monospace,monospace}
+#years button:hover{color:var(--ink);background:#eff4f1}#years i{display:block;background:#24a086;height:10px;border-radius:2px}#years span:last-child{text-align:right}
+dl{margin:0}dt{font-size:12px;color:var(--grey);margin-top:12px}dd{margin:0;overflow-wrap:anywhere}footer{margin:18px 0 34px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.cards{grid-template-columns:1fr 1fr;gap:8px}.card{padding:14px}aside{grid-template-columns:1fr}nav{margin-top:4px}}
+</style>
+<main>
+<header><strong><i></i>ASSET WORKSPACE</strong><small>本机试点　 /　只读快照</small></header>
+<div class="row"><div><h1>年报工作区</h1><p id="desc"></p></div>
+<nav><button id="all">全部目录</button><button id="checked">曾回读</button><button id="rest">无回读记录</button></nav></div>
+<div class="cards">
+<div class="card"><small>当前报告数</small><b id="count"></b></div>
+<div class="card"><small>公司数 · 按证券代码</small><b id="issuers"></b></div>
+<div class="card"><small>总页数</small><b id="pages"></b></div>
+<div class="card"><small>原 PDF 体积 · MiB</small><b id="size"></b></div>
+</div>
+<div class="grid">
+<section class="card">
+<div class="bar"><input type="search" id="q" placeholder="搜索证券代码或公司名" aria-label="证券代码或公司名"><select id="year" aria-label="报告年份"><option value="">全部年度</option></select><button id="reset">重置</button></div>
+<div class="table"><table><thead><tr><th>财政年度</th><th>证券代码</th><th>公司名称</th><th>页数</th><th>MiB</th><th>归档包</th></tr></thead><tbody id="body"></tbody></table></div>
+<div class="pages"><span id="page" aria-live="polite"></span><div><button id="prev">上一页</button><button id="next">下一页</button></div></div>
+</section>
+<aside>
+<section class="card"><h2>各年度报告数</h2><div id="years"></div><p>点击年份筛选，再次点击取消。</p></section>
+<section class="card"><h2>来源与复用</h2>
+<dl>
+<dt>项目</dt><dd>目录覆盖分析 · 归档抽检</dd>
+<dt>共享方法</dt><dd>profile@1　按代码去重并汇总</dd>
+<dt>计算产物</dt><dd>summary@1 → 后续核查项目</dd>
+<dt>保留的经验</dt><dd>收录记录只说明目录里有此条目。回读状态来自历史归档包记录。</dd>
+</dl></section>
+</aside>
+</div><footer>此页只包含目录摘要，未连接云端或读取 PDF。筛选范围不会改变原目录或授权。这是本地导出副本，请勿公开分享。</footer>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),{rows,facts}=JSON.parse($("data").textContent);
+let scope="all",offset=0;
+const N=12,years=Object.keys(facts.by_year).sort().reverse(),scopes=["all","checked","rest"];
+const make=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+for(const y of years){const o=make("option",y);o.value=y;$("year").append(o)}
+$("desc").textContent=facts.reports+" 份年报，覆盖 "+years.length+" 个年度。其中 "+facts.checked+" 份所在的归档包曾通过回读校验。";
+function paint(restart=true){
+ if(restart)offset=0;
+ for(const s of scopes)$(s).setAttribute("aria-pressed",String(s===scope));
+ const q=$("q").value.trim().toLowerCase();
+ const base=rows.filter(r=>(scope==="all"||r.readback_verified===(scope==="checked"))&&(r.stock_code+" "+r.issuer).toLowerCase().includes(q));
+ const list=base.filter(r=>!$("year").value||String(r.fiscal_year)===$("year").value)
+ .sort((a,b)=>b.fiscal_year-a.fiscal_year||a.stock_code.localeCompare(b.stock_code));
+ $("count").textContent=list.length;
+ $("issuers").textContent=new Set(list.map(r=>r.stock_code)).size;
+ $("pages").textContent=list.reduce((n,r)=>n+r.pages,0).toLocaleString("en-US");
+ $("size").textContent=(list.reduce((n,r)=>n+r.pdf_bytes,0)/1048576).toFixed(1);
+ $("body").replaceChildren();
+ for(const r of list.slice(offset,offset+N)){
+  const tr=make("tr","");
+  for(const v of [r.fiscal_year,r.stock_code,r.issuer,r.pages,(r.pdf_bytes/1048576).toFixed(2)]){const td=make("td",v);td.title=v;tr.append(td)}
+  const check=make("td",r.readback_verified?"曾回读":"无记录");
+  if(r.readback_verified)check.className="ok";tr.append(check);$("body").append(tr)
+ }
+ $("prev").disabled=offset===0;$("next").disabled=offset+N>=list.length;
+ $("page").textContent=list.length?(offset+1)+" – "+Math.min(offset+N,list.length)+" / "+list.length:"没有匹配记录";
+ const counts=years.map(y=>base.filter(r=>String(r.fiscal_year)===y).length);
+ $("years").replaceChildren();
+ years.forEach((y,i)=>{
+  const btn=make("button",""),bar=make("i","");bar.style.width=100*counts[i]/Math.max(1,...counts)+"%";
+  btn.append(make("span",y),bar,make("span",counts[i]));
+  btn.setAttribute("aria-pressed",String($("year").value===y));
+  btn.onclick=()=>{$("year").value=$("year").value===y?"":y;paint()};
+  $("years").append(btn)
+ })
+}
+for(const s of scopes)$(s).onclick=()=>{scope=s;paint()};
+$("q").oninput=$("year").onchange=()=>paint();
+$("reset").onclick=()=>{scope="all";$("q").value=$("year").value="";paint()};
+$("next").onclick=()=>{offset+=N;paint(false)};
+$("prev").onclick=()=>{offset=Math.max(offset-N,0);paint(false)};
+paint();
+</script></html>
