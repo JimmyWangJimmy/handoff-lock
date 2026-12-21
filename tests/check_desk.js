@@ -8,7 +8,7 @@ function element() {
     value:"", children:[], dataset:{}, style:{},
     append(...xs){this.children.push(...xs)}, add(x){this.append(x)},
     replaceChildren(...xs){this.children=xs}, setAttribute(k,v){this[k]=v},
-    querySelector(){return undefined}, reset(){}
+    querySelector(){return undefined}, reset(){}, focus(){}, select(){this.selected=true}
   };
 }
 function Option(label, value) {return {label,value}}
@@ -23,9 +23,10 @@ const sample = {snapshot:"desk-1",items:[
 async function exercise(live) {
   const dom = Object.fromEntries([...page.matchAll(/ id="([^"]+)"/g)].map(m=>[m[1],element()]));
   dom.payload.textContent=JSON.stringify(live?null:sample);
-  let saved=false;
+  let saved=false,clipboard="";
   const context={
     document:{getElementById:id=>dom[id],createElement:element},
+    navigator:{clipboard:{writeText:async value=>{if(!live)throw Error("offline");clipboard=value}}},
     Option,window:{addEventListener(){}},location:{hash:"#local"},sessionStorage:{setItem(){}},
     history:{replaceState(){}},innerWidth:1200,confirm:()=>true,
     fetch:async (url,params)=>{
@@ -47,6 +48,13 @@ async function exercise(live) {
   assert.equal(dom.list.children[0].dataset.key,"p");
   assert.equal(dom.new.hidden,!live);
   assert(dom.detail.children.some(c=>c.textContent==="运行环境 · runtimes-1"));
+  const box=()=>dom.detail.children.find(c=>c.children?.[0]?.readOnly);
+  const first=box();
+  assert(first.children[0].value.includes("p@1"));
+  assert(!first.children[0].value.includes("~/"));
+  await first.children[1].onclick();
+  if(live)assert.equal(clipboard,first.children[0].value);
+  else assert(first.children[0].selected);
   dom.facet.value="recovery";dom.facet.onchange();
   assert.equal(dom.count.textContent,"1 项");
   dom.reset.onclick();
@@ -61,6 +69,12 @@ async function exercise(live) {
     await dom.new.onsubmit({preventDefault(){}});
     assert(saved);
     assert.equal(dom.stamp.textContent,"desk-2");
+    await box().children[1].onclick();
+    assert(clipboard.includes("Run again")&&clipboard.includes("s@1")&&clipboard.includes("desk-2"));
+    vm.runInNewContext('notes.get("p")[0].review=["s@1"];show()',context);
+    assert(!box().children[0].value.includes("Run again"));
+    vm.runInNewContext('notes.get("p")[0].review=[];lookup.get("p").ref="p@2";show()',context);
+    assert(!box().children[0].value.includes("Run again"));
     dom.nav.children[2].onclick();
     assert.equal(dom.list.children[0].dataset.key,"m");
   }

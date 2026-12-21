@@ -72,7 +72,34 @@ const kinds={project:"项目",skill:"技能",memory:"记忆"};
 const raw=JSON.parse($("payload").textContent),online=raw===null;
 let ticket="",items=[],lookup,notes,snap,tab="project",current="",filter="",draft="";
 const idOf=ref=>ref.split("@")[0],links=(x,role)=>x.links.filter(l=>l.role===role).map(l=>idOf(l.ref));
-const recent=x=>notes.get(x.id)?.[0];
+const recent=x=>notes.get(x.id)?.find(n=>!n.review.length&&n.links.some(l=>l.role==="project"&&l.ref===x.ref));
+function handoff(x){
+ const note=recent(x), lines=[x.title+" · "+x.ref+" · "+snap];
+ if(x.manifests.length)lines.push("工程清单　"+x.manifests.join(" / "));
+ if(x.environments?.length)lines.push("已登记环境　"+x.environments.map(e=>[e.engine,e.version].filter(Boolean).join(" ")).join(" / ")+"。使用前请检查当前状态。");
+ if(note){
+  lines.push("工作记录　"+note.ref+" · "+note.recorded.slice(0,10),note.claim);
+  if(note.next)lines.push("下一步　"+note.next);
+  for(const l of note.links){
+   if(l.role==="skill"||l.role==="evidence")lines.push((l.role==="skill"?"技能　":"证据　")+l.ref)
+  }
+ }else lines.push("此版本暂无已核对的工作记录。接手前请确认当前任务。");
+ if((notes.get(x.id)||[]).some(n=>n.review.length))lines.push("另有记录需要复核，详见关联记录。");
+ return lines.join("\n")
+}
+function handoffBox(x){
+ const card=el("div","","note"),area=el("textarea","");
+ area.value=handoff(x);area.readOnly=true;area.rows=6;area.style.width="100%";
+ area.setAttribute("aria-label","项目交接摘要");
+ const status=el("small","仅供可信接收者使用。请先核对记录中的私人信息。");
+ status.setAttribute("aria-live","polite");
+ const copy=button("复制交接摘要",async()=>{
+  try{await navigator.clipboard.writeText(area.value);status.textContent="已复制当前摘要。"}
+  catch{area.focus();area.select();status.textContent="已选中摘要。请按 ⌘C 或 Ctrl+C 复制。"}
+ });
+ card.append(area,copy,status);
+ return card
+}
 const label=x=>x.title||x.claim||x.id;
 const referenced=x=>x.links.map(l=>lookup.get(idOf(l.ref))?.title||l.ref);
 const install=x=>x.entries.map(e=>e.client+(e.alias?" ↗":"")).join(" · ");
@@ -175,6 +202,7 @@ function show(){
   const tags=el("div","","tags");
   for(const t of [x.group,x.linked_git?"Git 指针":x.git?"Git":"",...x.manifests,...x.locks,...x.local_env].filter(Boolean))tags.append(pill(t));
   d.append(tags,el("small","最近修改信号　"+(x.last_signal||"未知")));
+  d.append(el("h3","继续项目"),handoffBox(x));
   if(x.environments?.length){
    d.append(el("h3","运行环境 · "+x.runtime_snapshot),el("small","以下为登记时的状态。使用前请在对应目录运行 assetspace env。"));
    const labels={present:"已登记",broken:"解释器缺失",recovered:"独立恢复环境",unverified:"待检查"};
